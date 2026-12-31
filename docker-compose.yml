@@ -24,6 +24,7 @@ services:
     volumes:
       - uploads_data:/var/www/html/uploads/projects
       - cv_data:/var/www/html/uploads/cv
+      - profile_data:/var/www/html/uploads/profile
     networks:
       - portfolio_net
 
@@ -50,6 +51,7 @@ volumes:
   postgres_data:
   uploads_data:
   cv_data:
+  profile_data:
 
 networks:
   portfolio_net:

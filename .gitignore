@@ -8,6 +8,8 @@ uploads/projects/*
 !uploads/projects/.gitkeep
 uploads/cv/*
 !uploads/cv/.gitkeep
+uploads/profile/*
+!uploads/profile/.gitkeep
 
 # Fichiers système / éditeur
 .DS_Store

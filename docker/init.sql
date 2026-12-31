@@ -188,3 +188,29 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 
 CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_created ON login_attempts (ip_address, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_login_attempts_user_created ON login_attempts (username, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS about_profile (
+    id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    page_title VARCHAR(180) NOT NULL,
+    intro TEXT NOT NULL DEFAULT '',
+    bio TEXT NOT NULL DEFAULT '',
+    journey TEXT NOT NULL DEFAULT '',
+    values_text TEXT NOT NULL DEFAULT '',
+    interests TEXT NOT NULL DEFAULT '',
+    photo_path VARCHAR(255) DEFAULT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO about_profile (
+    id, page_title, intro, bio, journey, values_text, interests, photo_path
+) VALUES (
+    1,
+    'À propos',
+    'Développeur diplômé BTS SIO option SLAM, accepté en Bac+4 Concepteur Développeur d''Applications (Expernet), à la recherche d''une alternance.',
+    E'Passionné par le développement web (PHP, Symfony, CakePHP) et la conception d''applications métier adossées à des bases de données relationnelles.\n\nJ''héberge et j''administre également mes projets sur mon serveur personnel Debian avec Docker et Tailscale.',
+    E'Titulaire du BTS SIO option SLAM et accepté en Bac+4 Concepteur Développeur d''Applications (Expernet), je souhaite mettre mes compétences techniques au service d''une entreprise en alternance.\n\nLors de mon stage au Groupe Mauvilac, j''ai conçu une solution d''automatisation pour le traitement des licences Microsoft 365 concernant 1 394 utilisateurs répartis sur 12 sociétés du groupe.\n\nJ''ai également effectué un stage Erasmus+ aux Pays-Bas (telecombinatie wassenaar), qui m''a permis de pratiquer l''anglais en contexte professionnel (niveau B2) et de renforcer mon autonomie technique.',
+    E'Rigueur dans la conception et la sécurisation du code\nDocumentation claire et maintenance facilitée\nApproche pragmatique orientée besoin métier\nTravail collaboratif et amélioration continue',
+    E'Développement web back-end (PHP, Symfony, CakePHP)\nBases de données relationnelles (PostgreSQL, MariaDB, MySQL)\nDéploiement Linux, conteneurisation Docker et auto-hébergement Debian\nAutomatisation et qualité logicielle',
+    NULL
+)
+ON CONFLICT (id) DO NOTHING;

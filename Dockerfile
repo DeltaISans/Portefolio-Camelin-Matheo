@@ -28,8 +28,8 @@ COPY . /var/www/html
 
 # Assurer la lecture des fichiers statiques par Apache (www-data) et préparer les dossiers d'upload
 RUN chmod -R a+rX /var/www/html \
-    && mkdir -p /var/www/html/uploads/projects /var/www/html/uploads/cv \
+    && mkdir -p /var/www/html/uploads/projects /var/www/html/uploads/cv /var/www/html/uploads/profile \
     && chown -R www-data:www-data /var/www/html/uploads \
-    && chmod 755 /var/www/html/uploads /var/www/html/uploads/projects /var/www/html/uploads/cv
+    && chmod 755 /var/www/html/uploads /var/www/html/uploads/projects /var/www/html/uploads/cv /var/www/html/uploads/profile
 
 EXPOSE 80
