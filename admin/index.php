@@ -86,6 +86,9 @@ $csrf = csrf_token();
         <a href="/admin/resume.php" class="btn-secondary-pf btn-sm-pf">
           <i class="bi bi-file-earmark-person"></i> Résumé / CV
         </a>
+        <a href="/admin/about.php" class="btn-secondary-pf btn-sm-pf">
+          <i class="bi bi-person-badge"></i> À propos
+        </a>
         <a href="/admin/messages.php" class="btn-secondary-pf btn-sm-pf">
           <i class="bi bi-envelope"></i> Messages
         </a>

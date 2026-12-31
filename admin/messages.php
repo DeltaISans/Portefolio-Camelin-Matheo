@@ -96,6 +96,9 @@ $csrf = csrf_token();
         <a href="/admin/resume.php" class="btn-ghost-pf btn-sm-pf">
           <i class="bi bi-file-earmark-person"></i> Résumé / CV
         </a>
+        <a href="/admin/about.php" class="btn-ghost-pf btn-sm-pf">
+          <i class="bi bi-person-badge"></i> À propos
+        </a>
         <form method="POST" action="/admin/logout.php" style="margin: 0;">
           <input type="hidden" name="csrf_token" value="<?php echo e($csrf); ?>">
           <button type="submit" class="btn-danger-pf btn-sm-pf">
