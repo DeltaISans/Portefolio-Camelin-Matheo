@@ -58,7 +58,7 @@ $cvPdfUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
       <ul>
         <li><a href="index.php" class="active">Accueil</a></li>
         <li><a href="resume.php">Résumé / CV</a></li>
-        <li><a href="about.html">À propos</a></li>
+        <li><a href="about.php">À propos</a></li>
         <li><a href="projet.php">Projets</a></li>
         <li><a href="GP.html">Gestion patrimoine</a></li>
         <li>

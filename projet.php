@@ -158,7 +158,7 @@ function render_project_card(array $project, bool $isFeatured): void
       <ul>
         <li><a href="index.php">Accueil</a></li>
         <li><a href="resume.php">Résumé / CV</a></li>
-        <li><a href="about.html">À propos</a></li>
+        <li><a href="about.php">À propos</a></li>
         <li><a href="projet.php" class="active">Projets</a></li>
         <li><a href="GP.html">Gestion patrimoine</a></li>
         <li>
