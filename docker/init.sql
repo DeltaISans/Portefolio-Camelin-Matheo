@@ -177,3 +177,14 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     is_read BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+    id SERIAL PRIMARY KEY,
+    ip_address VARCHAR(45) NOT NULL DEFAULT '',
+    username VARCHAR(120) NOT NULL DEFAULT '',
+    succeeded BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_created ON login_attempts (ip_address, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_login_attempts_user_created ON login_attempts (username, created_at DESC);
