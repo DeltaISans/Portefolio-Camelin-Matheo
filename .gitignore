@@ -6,6 +6,8 @@
 # Fichiers uploadés dynamiquement
 uploads/projects/*
 !uploads/projects/.gitkeep
+uploads/cv/*
+!uploads/cv/.gitkeep
 
 # Fichiers système / éditeur
 .DS_Store

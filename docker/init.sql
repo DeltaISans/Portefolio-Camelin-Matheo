@@ -129,3 +129,39 @@ INSERT INTO projects (
     50
 )
 ON CONFLICT (slug) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS resume_profile (
+    id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    target_title VARCHAR(255) NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
+    location_zone VARCHAR(180) NOT NULL DEFAULT '',
+    mobility VARCHAR(180) NOT NULL DEFAULT '',
+    english_level VARCHAR(120) NOT NULL DEFAULT '',
+    public_email VARCHAR(180) DEFAULT NULL,
+    public_phone VARCHAR(60) DEFAULT NULL,
+    skills TEXT NOT NULL DEFAULT '',
+    education TEXT NOT NULL DEFAULT '',
+    experiences TEXT NOT NULL DEFAULT '',
+    certifications TEXT NOT NULL DEFAULT '',
+    cv_pdf_path VARCHAR(255) DEFAULT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO resume_profile (
+    id, target_title, summary, location_zone, mobility, english_level,
+    public_email, public_phone, skills, education, experiences, certifications
+) VALUES (
+    1,
+    'Recherche d''entreprise pour une alternance Concepteur Développeur d''Applications (Bac+4, Expernet)',
+    'Diplômé BTS SIO option SLAM, accepté en Bac+4 Concepteur Développeur d''Applications (Expernet). Je recherche une alternance pour approfondir la conception logicielle, l''architecture applicative et le déploiement de solutions fiables.',
+    'Sainte-Anne à Saint-Paul, La Réunion',
+    'Permis B et véhiculé',
+    'Anglais B2 (stage Erasmus+ aux Pays-Bas)',
+    NULL,
+    NULL,
+    'PHP, CakePHP, Symfony, PostgreSQL, MariaDB, MySQL, JavaScript, HTML / CSS, Python, PowerShell, Git, Docker, Debian, Tailscale',
+    E'Bac+4 Concepteur Développeur d''Applications (CDA) | 2026 | Expernet — Accepté en formation (recherche d''alternance) | \nBTS SIO – SLAM (BAC +2) | 2024 – 2026 | Lycée Nelson Mandela | Services Informatiques aux Organisations, spécialité Solutions Logicielles et Applications Métier.\nLicence Informatique (L1) | 2023 – 2024 | Université de La Réunion | \nBAC Général | 2020 – 2023 | Lycée Marie Curie, Sainte-Anne | \nDiplôme National du Brevet | 2016 – 2020 | Collège Bassin Bleu, Sainte-Anne | Mention très bien.',
+    E'Stage BTS SIO – Deuxième Année (Erasmus+) | 2026 | telecombinatie wassenaar — Wassenaar, Pays-Bas | Réparation de téléphones en suivant des tutoriels vidéo et des guides techniques pour diagnostiquer et résoudre des pannes matérielles et logicielles.\nStage BTS SIO – Première Année | 2025 | Équipe Helpdesk – Groupe Mauvilac, Le Port | Développement d''une solution d''automatisation pour le traitement des licences Microsoft 365 (1 394 utilisateurs répartis sur 12 sociétés du groupe).\nStage d''observation | 2019 | Équipe Informatique – Groupe Mauvilac, Le Port | Observation des pratiques informatiques en environnement professionnel.',
+    E'Cisco : Les bases du matériel informatique\nCisco : Introduction à la cybersécurité\nCisco : IT Essentials 8\nCisco : Support et sécurité des réseaux'
+)
+ON CONFLICT (id) DO NOTHING;

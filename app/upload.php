@@ -71,3 +71,72 @@ function delete_screenshot_file(?string $relativePath): void
         @unlink($target);
     }
 }
+
+const CV_UPLOAD_DIR = __DIR__ . '/../uploads/cv';
+const CV_UPLOAD_MAX_BYTES = 8 * 1024 * 1024; // 8 Mo
+
+function handle_cv_pdf_upload(array $file): array
+{
+    if (!isset($file['error']) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+        return ['ok' => true, 'path' => null, 'error' => null];
+    }
+
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        return ['ok' => false, 'path' => null, 'error' => 'Erreur lors du transfert du CV PDF.'];
+    }
+
+    if (!isset($file['size']) || (int) $file['size'] <= 0 || (int) $file['size'] > CV_UPLOAD_MAX_BYTES) {
+        return ['ok' => false, 'path' => null, 'error' => 'Le CV PDF dépasse la taille maximale autorisée (8 Mo).'];
+    }
+
+    if (!isset($file['tmp_name']) || !is_uploaded_file($file['tmp_name'])) {
+        return ['ok' => false, 'path' => null, 'error' => 'Fichier uploadé invalide.'];
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
+    if ($mime !== 'application/pdf') {
+        return ['ok' => false, 'path' => null, 'error' => 'Format non autorisé. Seuls les fichiers PDF réels sont acceptés.'];
+    }
+
+    $fh = @fopen($file['tmp_name'], 'rb');
+    if ($fh === false) {
+        return ['ok' => false, 'path' => null, 'error' => 'Impossible de lire le fichier téléversé.'];
+    }
+    $header = fread($fh, 5);
+    fclose($fh);
+    if ($header !== '%PDF-') {
+        return ['ok' => false, 'path' => null, 'error' => 'Le fichier ne correspond pas à un document PDF valide.'];
+    }
+
+    if (!is_dir(CV_UPLOAD_DIR) && !mkdir(CV_UPLOAD_DIR, 0755, true)) {
+        return ['ok' => false, 'path' => null, 'error' => 'Impossible de créer le dossier de destination du CV.'];
+    }
+
+    $filename = 'cv-' . bin2hex(random_bytes(16)) . '.pdf';
+    $destination = CV_UPLOAD_DIR . '/' . $filename;
+
+    if (!move_uploaded_file($file['tmp_name'], $destination)) {
+        return ['ok' => false, 'path' => null, 'error' => 'Impossible d’enregistrer le CV PDF.'];
+    }
+
+    return ['ok' => true, 'path' => 'uploads/cv/' . $filename, 'error' => null];
+}
+
+function delete_cv_pdf_file(?string $relativePath): void
+{
+    if ($relativePath === null || !str_starts_with($relativePath, 'uploads/cv/')) {
+        return;
+    }
+
+    $filename = basename($relativePath);
+    $realDir = realpath(CV_UPLOAD_DIR);
+    if ($realDir === false) {
+        return;
+    }
+
+    $target = realpath($realDir . DIRECTORY_SEPARATOR . $filename);
+    if ($target !== false && str_starts_with($target, $realDir . DIRECTORY_SEPARATOR) && is_file($target)) {
+        @unlink($target);
+    }
+}

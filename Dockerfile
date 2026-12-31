@@ -10,8 +10,8 @@ RUN apt-get update \
 # Configuration PHP sécurisée pour les uploads et sessions
 RUN { \
       echo 'file_uploads = On'; \
-      echo 'upload_max_filesize = 5M'; \
-      echo 'post_max_size = 6M'; \
+      echo 'upload_max_filesize = 10M'; \
+      echo 'post_max_size = 12M'; \
       echo 'max_execution_time = 30'; \
       echo 'expose_php = Off'; \
       echo 'session.use_strict_mode = 1'; \
@@ -26,9 +26,9 @@ WORKDIR /var/www/html
 
 COPY . /var/www/html
 
-# Dossier d'upload des captures d'écran de projets
-RUN mkdir -p /var/www/html/uploads/projects \
+# Dossiers d'upload (captures projets + CV PDF)
+RUN mkdir -p /var/www/html/uploads/projects /var/www/html/uploads/cv \
     && chown -R www-data:www-data /var/www/html/uploads \
-    && chmod 755 /var/www/html/uploads /var/www/html/uploads/projects
+    && chmod 755 /var/www/html/uploads /var/www/html/uploads/projects /var/www/html/uploads/cv
 
 EXPOSE 80
