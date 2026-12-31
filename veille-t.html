@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Veille technologique – QR Code & Authentification Mobile</title>
-  <link href="assets/img/logomatheo.png" rel="icon">
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/sidebar-responsive.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/portfolio.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -209,20 +209,22 @@
 <body>
 
   <!-- SIDEBAR -->
-  <aside id="sidebar" class="sidebar sidebar-closed">
+  <aside id="sidebar" class="sidebar">
     <div class="sidebar-logo">
-      <a href="index.html" style="text-decoration:none;">
-        <h1 class="sitename">Mathéo Camelin</h1>
+      <a href="index.html">
+        <span class="sitename">Mathéo Camelin</span>
+        <span class="site-tagline">Développeur · Alternance CDA</span>
       </a>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="resume.html">Résumé</a></li>
-        <li><a href="about.html">A propos</a></li>
-        <li><a href="projet.html">Projet</a></li>
+        <li><a href="resume.html">Résumé / CV</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="projet.php">Projets</a></li>
         <li><a href="GP.html">Gestion patrimoine</a></li>
-        <li><a href="#" class="has-submenu">Veille</a>
+        <li class="open">
+          <a href="#" class="has-submenu">Veille <i class="bi bi-chevron-down submenu-chevron"></i></a>
           <ul class="submenu">
             <li><a href="veille-t.html" class="active">Veille technologique</a></li>
             <li><a href="veille-J.html">Veille juridique</a></li>
@@ -232,10 +234,17 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="sidebar-toggle" aria-label="Ouvrir/Fermer le menu">☰</button>
+    <div class="sidebar-footer">
+      <a href="/admin/login.php" class="sidebar-admin-link"><i class="bi bi-lock"></i> Admin</a>
+      <button class="sidebar-toggle" type="button" aria-label="Réduire ou fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+    </div>
   </aside>
 
-  <button id="open-sidebar">☰</button>
+  <button id="open-sidebar" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+    <i class="bi bi-list"></i>
+  </button>
 
   <main class="main">
 
@@ -580,36 +589,7 @@
   </footer>
 
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Sous-menus
-      document.querySelectorAll('.has-submenu').forEach(function (el) {
-        el.addEventListener('click', function (e) {
-          e.preventDefault();
-          this.parentElement.classList.toggle('open');
-        });
-      });
-      // Sidebar toggle
-      const sidebar = document.getElementById('sidebar');
-      const toggleBtn = document.querySelector('.sidebar-toggle');
-      const openBtn = document.getElementById('open-sidebar');
-      function updateBtn() {
-        openBtn.style.display = sidebar.classList.contains('sidebar-closed') ? 'block' : 'none';
-        document.querySelector('main.main').style.marginLeft = sidebar.classList.contains('sidebar-closed') ? '0' : '260px';
-        document.querySelector('footer').style.marginLeft = sidebar.classList.contains('sidebar-closed') ? '0' : '260px';
-      }
-      toggleBtn.addEventListener('click', function () {
-        sidebar.classList.toggle('sidebar-closed');
-        updateBtn();
-      });
-      openBtn.addEventListener('click', function () {
-        sidebar.classList.remove('sidebar-closed');
-        updateBtn();
-      });
-      updateBtn();
-    });
-  </script>
+  <script src="assets/js/sidebar.js"></script>
 
 </body>
 </html>
