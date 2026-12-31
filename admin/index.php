@@ -83,6 +83,9 @@ $csrf = csrf_token();
         <h1>Gestion des projets</h1>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a href="/admin/resume.php" class="btn-secondary-pf btn-sm-pf">
+          <i class="bi bi-file-earmark-person"></i> Résumé / CV
+        </a>
         <a href="/projet.php" class="btn-ghost-pf btn-sm-pf" target="_blank" rel="noopener">
           <i class="bi bi-box-arrow-up-right"></i> Voir la page publique
         </a>
