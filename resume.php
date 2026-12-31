@@ -30,6 +30,15 @@ $cvPdfUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Résumé / CV — Mathéo Camelin</title>
   <meta name="description" content="CV et parcours de Mathéo Camelin : BTS SIO SLAM, accepté en Bac+4 CDA chez Expernet, stages Mauvilac et Erasmus+ aux Pays-Bas, certifications Cisco.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Résumé / CV — Mathéo Camelin">
+  <meta property="og:description" content="Parcours, formations, expériences en entreprise (Mauvilac, Erasmus+ aux Pays-Bas) et certifications Cisco de Mathéo Camelin.">
+  <meta property="og:image" content="assets/img/og-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Résumé / CV — Mathéo Camelin">
+  <meta name="twitter:description" content="Parcours, formations, expériences en entreprise (Mauvilac, Erasmus+ aux Pays-Bas) et certifications Cisco de Mathéo Camelin.">
+  <meta name="twitter:image" content="assets/img/og-share.png">
 
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">

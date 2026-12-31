@@ -24,6 +24,15 @@ $cvPdfUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Mathéo Camelin — Recherche alternance CDA (Bac+4, Expernet)</title>
   <meta name="description" content="Portfolio de Mathéo Camelin : recherche d'entreprise pour une alternance Concepteur Développeur d'Applications (Bac+4, Expernet), zone Sainte-Anne à Saint-Paul, permis B et véhiculé.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Mathéo Camelin — Recherche alternance CDA (Bac+4, Expernet)">
+  <meta property="og:description" content="Diplômé BTS SIO SLAM, accepté en Bac+4 CDA chez Expernet. Projets PHP / Symfony / CakePHP, PostgreSQL et Docker.">
+  <meta property="og:image" content="assets/img/og-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mathéo Camelin — Recherche alternance CDA (Bac+4, Expernet)">
+  <meta name="twitter:description" content="Diplômé BTS SIO SLAM, accepté en Bac+4 CDA chez Expernet. Projets PHP / Symfony / CakePHP, PostgreSQL et Docker.">
+  <meta name="twitter:image" content="assets/img/og-share.png">
 
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">

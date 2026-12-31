@@ -86,6 +86,15 @@ $csrf = csrf_token();
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Mathéo Camelin</title>
   <meta name="description" content="Contacter Mathéo Camelin pour une alternance Concepteur Développeur d'Applications (Bac+4, Expernet).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Contact — Mathéo Camelin">
+  <meta property="og:description" content="Formulaire de contact pour échanger sur une opportunité d'alternance CDA (Bac+4, Expernet) à La Réunion.">
+  <meta property="og:image" content="assets/img/og-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — Mathéo Camelin">
+  <meta name="twitter:description" content="Formulaire de contact pour échanger sur une opportunité d'alternance CDA (Bac+4, Expernet) à La Réunion.">
+  <meta name="twitter:image" content="assets/img/og-share.png">
 
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">

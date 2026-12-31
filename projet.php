@@ -128,6 +128,15 @@ function render_project_card(array $project, bool $isFeatured): void
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projets — Mathéo Camelin</title>
   <meta name="description" content="Projets réalisés par Mathéo Camelin : Snack Traiteur (CakePHP + PostgreSQL), WAOUF-CO (Symfony + MariaDB) et projets de formation, hébergés sur serveur personnel Debian avec Docker et Tailscale.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Projets — Mathéo Camelin">
+  <meta property="og:description" content="Réalisations web et système (CakePHP, Symfony, PostgreSQL, MariaDB, Docker) hébergées sur serveur personnel Debian.">
+  <meta property="og:image" content="assets/img/og-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projets — Mathéo Camelin">
+  <meta name="twitter:description" content="Réalisations web et système (CakePHP, Symfony, PostgreSQL, MariaDB, Docker) hébergées sur serveur personnel Debian.">
+  <meta name="twitter:image" content="assets/img/og-share.png">
 
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">

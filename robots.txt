@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Zones privées, techniques et non destinées à l'indexation
+Disallow: /admin/
+Disallow: /api/
+Disallow: /app/
+Disallow: /docker/
+Disallow: /uploads/cv/
+
+Sitemap: /sitemap.xml
