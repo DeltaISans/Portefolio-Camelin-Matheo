@@ -4,221 +4,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestion du patrimoine informatique - Mathéo Camelin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/sidebar-responsive.css" rel="stylesheet">
-  <style>
-    .header {
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(255, 140, 66, 0.2);
-    }
+  <title>Gestion du patrimoine informatique — Mathéo Camelin</title>
+  <meta name="description" content="Gestion du patrimoine informatique : inventaire, cycle de vie des équipements, GLPI, conformité et audits.">
 
-    .header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 1rem;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .header p {
-      color: #a8a8a8;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    .content-section {
-      max-width: 1000px;
-      margin: 0 auto;
-      margin-bottom: 3rem;
-    }
-
-    .section-box {
-      background: rgba(255, 140, 66, 0.05);
-      border-left: 3px solid #ff8c42;
-      padding: 2rem;
-      border-radius: 6px;
-      margin-bottom: 2rem;
-    }
-
-    .section-box h2 {
-      color: #ff8c42;
-      font-size: 1.3rem;
-      margin-bottom: 1.2rem;
-      font-weight: 700;
-    }
-
-    .section-box p {
-      color: #a8a8a8;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    .section-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-box ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    .section-box ul li {
-      color: #a8a8a8;
-      font-size: 0.95rem;
-      padding: 0.6rem 0 0.6rem 1.5rem;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .section-box ul li:before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: #ff8c42;
-    }
-
-    .section-box strong {
-      color: #ff8c42;
-    }
-
-    .doc-link {
-      display: inline-block;
-      background: rgba(255, 140, 66, 0.15);
-      color: #ff8c42;
-      padding: 0.7rem 1.5rem;
-      border: 1px solid #ff8c42;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-      margin-top: 1rem;
-    }
-
-    .doc-link:hover {
-      background: rgba(255, 140, 66, 0.25);
-    }
-  </style>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/portfolio.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="gp-page">
 
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-logo">
-      <a href="index.html"><h1 class="sitename">Mathéo Camelin</h1></a>
+      <a href="index.html">
+        <span class="sitename">Mathéo Camelin</span>
+        <span class="site-tagline">Développeur · Alternance CDA</span>
+      </a>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="resume.html">Résumé / CV</a></li>
         <li><a href="about.html">À propos</a></li>
-        <li><a href="projet.html">Projets</a></li>
+        <li><a href="projet.php">Projets</a></li>
         <li><a href="GP.html" class="active">Gestion patrimoine</a></li>
-        <li><a href="#" class="has-submenu">Veille</a>
+        <li>
+          <a href="#" class="has-submenu">Veille <i class="bi bi-chevron-down submenu-chevron"></i></a>
           <ul class="submenu">
-            <li><a href="veille-t.html">Technologique</a></li>
-            <li><a href="veille-J.html">Juridique</a></li>
+            <li><a href="veille-t.html">Veille technologique</a></li>
+            <li><a href="veille-J.html">Veille juridique</a></li>
           </ul>
         </li>
         <li><a href="Stage.html">Stages</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="sidebar-toggle">☰</button>
+    <div class="sidebar-footer">
+      <a href="/admin/login.php" class="sidebar-admin-link"><i class="bi bi-lock"></i> Admin</a>
+      <button class="sidebar-toggle" type="button" aria-label="Réduire ou fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+    </div>
   </aside>
 
-  <button id="open-sidebar">☰</button>
+  <button id="open-sidebar" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+    <i class="bi bi-list"></i>
+  </button>
 
   <main class="main">
-    <div class="header">
-      <h1>Gestion du patrimoine informatique</h1>
-      <p>La gestion du patrimoine informatique vise à optimiser l'inventaire, le suivi, la maintenance et la sécurité des ressources numériques d'une organisation.</p>
-    </div>
-
-    <div class="content-section">
-      <div class="section-box">
-        <h2>Les composants du parc IT</h2>
-        <ul>
-          <li><strong>Matériel réseau :</strong> serveurs, switches, routeurs, modems et équipements wifi</li>
-          <li><strong>Postes utilisateurs :</strong> machines fixes et ordinateurs portables</li>
-          <li><strong>Logiciels :</strong> suites bureautiques (type Microsoft Office), OS (Windows, Linux, MacOS)</li>
-          <li><strong>Licences :</strong> Windows 10, Windows 11 Pro, Windows Server 2022, Ubuntu, Debian</li>
-        </ul>
+    <div class="page-container">
+      <div class="page-header">
+        <span class="eyebrow"><i class="bi bi-pc-display"></i> Infrastructure & Parc IT</span>
+        <h1>Gestion du patrimoine informatique</h1>
+        <p>La gestion du patrimoine informatique vise à optimiser l'inventaire, le suivi, la maintenance et la sécurité des ressources numériques d'une organisation.</p>
       </div>
 
-      <div class="section-box">
-        <h2>Logiciels de gestion disponibles</h2>
-        <p>
-          Différentes applications existent pour gérer le parc informatique en entreprise. On peut citer <strong>Aida64</strong>, <strong>OCS Inventory</strong> ou <strong>GLPI</strong> (Gestionnaire Libre de Parc Informatique).
-        </p>
-        <p>
-          <strong>GLPI</strong> est particulièrement intéressant : c'est une solution gratuite et open source qui permet de recenser tous les équipements et programmes du parc. Ce logiciel propose aussi des modules pour administrer les licences et gérer le support technique via un système de tickets pour traiter les demandes d'assistance.
-        </p>
-        <a href="assets/documents/Glpi.pdf" class="doc-link" target="_blank">Consulter la documentation</a>
-      </div>
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <section class="pf-card pf-card-accent">
+          <h2>Les composants du parc IT</h2>
+          <ul class="pf-list">
+            <li><strong>Matériel réseau :</strong> serveurs, switches, routeurs, modems et équipements Wi-Fi.</li>
+            <li><strong>Postes utilisateurs :</strong> machines fixes et ordinateurs portables.</li>
+            <li><strong>Logiciels :</strong> suites bureautiques (Microsoft Office), OS (Windows, Linux, macOS).</li>
+            <li><strong>Licences :</strong> Windows 10, Windows 11 Pro, Windows Server 2022, Ubuntu, Debian.</li>
+          </ul>
+        </section>
 
-      <div class="section-box">
-        <h2>Les enjeux de l'inventaire IT</h2>
-        <p>
-          Dans un contexte où les entreprises accumulent de plus en plus d'équipements numériques, maintenir un inventaire précis devient un défi majeur. Sans visibilité claire sur les actifs possédés, une organisation s'expose à des risques financiers importants : paiement de licences inutilisées, renouvellement prématuré de matériel encore fonctionnel, ou impossibilité de localiser rapidement un équipement défaillant.
-        </p>
-      </div>
+        <section class="pf-card pf-card-accent">
+          <h2>Logiciels de gestion disponibles</h2>
+          <p>
+            Différentes applications existent pour gérer le parc informatique en entreprise, notamment <strong>Aida64</strong>, <strong>OCS Inventory</strong> et <strong>GLPI</strong> (Gestionnaire Libre de Parc Informatique).
+          </p>
+          <p>
+            <strong>GLPI</strong> est une solution gratuite et open source permettant de recenser les équipements et programmes du parc, d'administrer les licences et de gérer le support technique via un système de tickets.
+          </p>
+          <div style="margin-top: 1.1rem;">
+            <a href="assets/documents/Glpi.pdf" target="_blank" rel="noopener" class="btn-secondary-pf btn-sm-pf">
+              <i class="bi bi-file-earmark-pdf"></i> Consulter la documentation GLPI
+            </a>
+          </div>
+        </section>
 
-      <div class="section-box">
-        <h2>Le cycle de vie des équipements IT</h2>
-        <p>La gestion du patrimoine informatique s'articule autour du cycle de vie complet des actifs, de l'acquisition jusqu'au retrait :</p>
-        <ul>
-          <li><strong>Phase d'acquisition :</strong> budgétisation, sélection des fournisseurs, négociation des contrats et réception du matériel</li>
-          <li><strong>Déploiement et configuration :</strong> installation, paramétrage, attribution aux utilisateurs et documentation</li>
-          <li><strong>Maintenance et suivi :</strong> surveillance des performances, interventions préventives, gestion des garanties et suivi des réparations</li>
-          <li><strong>Fin de vie :</strong> recyclage, destruction sécurisée des données, revente ou mise au rebut conforme aux normes environnementales</li>
-        </ul>
-      </div>
+        <section class="pf-card pf-card-accent">
+          <h2>Les enjeux de l'inventaire IT</h2>
+          <p>
+            Maintenir un inventaire précis est indispensable pour maîtriser les coûts et le fonctionnement du SI. Sans visibilité claire sur ses actifs, une organisation s'expose au paiement de licences inutilisées, au renouvellement prématuré de matériel fonctionnel ou à des difficultés pour localiser un équipement défaillant.
+          </p>
+        </section>
 
-      <div class="section-box">
-        <h2>Conformité et audits</h2>
-        <p>
-          Un aspect souvent négligé mais essentiel concerne la conformité légale. Les éditeurs de logiciels effectuent régulièrement des audits pour vérifier que les entreprises respectent leurs contrats de licence. Une gestion rigoureuse permet de se prémunir contre les amendes pouvant atteindre plusieurs milliers d'euros.
-        </p>
-        <p>
-          De plus, le RGPD impose des obligations strictes concernant le traitement et la sécurisation des données stockées sur les équipements, rendant indispensable un suivi précis de chaque appareil manipulant des informations sensibles.
-        </p>
+        <section class="pf-card pf-card-accent">
+          <h2>Le cycle de vie des équipements IT</h2>
+          <p>La gestion du patrimoine informatique s'articule autour du cycle de vie complet des actifs :</p>
+          <ul class="pf-list">
+            <li><strong>Phase d'acquisition :</strong> budgétisation, sélection des fournisseurs, contrats et réception.</li>
+            <li><strong>Déploiement et configuration :</strong> installation, paramétrage, attribution et documentation.</li>
+            <li><strong>Maintenance et suivi :</strong> surveillance, interventions préventives, garanties et réparations.</li>
+            <li><strong>Fin de vie :</strong> recyclage, effacement sécurisé des données, revente ou mise au rebut conforme.</li>
+          </ul>
+        </section>
+
+        <section class="pf-card pf-card-accent">
+          <h2>Conformité et audits</h2>
+          <p>
+            Les éditeurs de logiciels effectuent des audits pour vérifier le respect des contrats de licence. Une gestion rigoureuse permet de prévenir les risques de non-conformité.
+          </p>
+          <p>
+            Le RGPD impose également des obligations strictes concernant le traitement et la sécurisation des données stockées sur les équipements, rendant indispensable un suivi précis de chaque appareil manipulant des informations sensibles.
+          </p>
+        </section>
       </div>
     </div>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.has-submenu').forEach(function(el) {
-        el.addEventListener('click', function(e) {
-          e.preventDefault();
-          this.parentElement.classList.toggle('open');
-        });
-      });
+  <footer class="site-footer">
+    <p>&copy; 2026 <strong>Mathéo Camelin</strong> — Portfolio</p>
+  </footer>
 
-      const sidebar = document.getElementById('sidebar');
-      const toggleBtn = document.querySelector('.sidebar-toggle');
-      const openSidebarBtn = document.getElementById('open-sidebar');
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function() {
-          sidebar.classList.toggle('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = sidebar.classList.contains('sidebar-closed') ? '0' : '260px';
-        });
-      }
-
-      if (openSidebarBtn) {
-        openSidebarBtn.addEventListener('click', function() {
-          sidebar.classList.remove('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = '260px';
-        });
-      }
-    });
-  </script>
-
+  <script src="assets/js/sidebar.js"></script>
 </body>
 
 </html>
