@@ -26,8 +26,9 @@ WORKDIR /var/www/html
 
 COPY . /var/www/html
 
-# Dossiers d'upload (captures projets + CV PDF)
-RUN mkdir -p /var/www/html/uploads/projects /var/www/html/uploads/cv \
+# Assurer la lecture des fichiers statiques par Apache (www-data) et préparer les dossiers d'upload
+RUN chmod -R a+rX /var/www/html \
+    && mkdir -p /var/www/html/uploads/projects /var/www/html/uploads/cv \
     && chown -R www-data:www-data /var/www/html/uploads \
     && chmod 755 /var/www/html/uploads /var/www/html/uploads/projects /var/www/html/uploads/cv
 
