@@ -60,7 +60,7 @@ $cvPdfUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
           </ul>
         </li>
         <li><a href="Stage.html">Stages</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.php">Contact</a></li>
       </ul>
     </nav>
     <div class="sidebar-footer">
@@ -114,7 +114,7 @@ $cvPdfUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
         </div>
 
         <div class="hero-actions">
-          <a href="contact.html" class="btn-primary-pf">
+          <a href="contact.php" class="btn-primary-pf">
             <i class="bi bi-envelope-fill"></i> Me contacter
           </a>
 

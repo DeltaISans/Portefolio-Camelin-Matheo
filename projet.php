@@ -160,7 +160,7 @@ function render_project_card(array $project, bool $isFeatured): void
           </ul>
         </li>
         <li><a href="Stage.html">Stages</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.php">Contact</a></li>
       </ul>
     </nav>
     <div class="sidebar-footer">

@@ -165,3 +165,15 @@ INSERT INTO resume_profile (
     E'Cisco : Les bases du matériel informatique\nCisco : Introduction à la cybersécurité\nCisco : IT Essentials 8\nCisco : Support et sécurité des réseaux'
 )
 ON CONFLICT (id) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id SERIAL PRIMARY KEY,
+    sender_name VARCHAR(120) NOT NULL,
+    company VARCHAR(160) DEFAULT NULL,
+    sender_email VARCHAR(180) NOT NULL,
+    subject VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL,
+    ip_address VARCHAR(45) NOT NULL DEFAULT '',
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

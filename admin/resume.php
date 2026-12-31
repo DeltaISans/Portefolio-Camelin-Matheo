@@ -129,6 +129,9 @@ $currentCvUrl = valid_cv_pdf_url($profile['cv_pdf_path'] ?? null);
         <a href="/admin/index.php" class="btn-ghost-pf btn-sm-pf">
           <i class="bi bi-folder2-open"></i> Projets
         </a>
+        <a href="/admin/messages.php" class="btn-ghost-pf btn-sm-pf">
+          <i class="bi bi-envelope"></i> Messages
+        </a>
         <a href="/resume.php" class="btn-ghost-pf btn-sm-pf" target="_blank" rel="noopener">
           <i class="bi bi-box-arrow-up-right"></i> Voir la page Résumé
         </a>
