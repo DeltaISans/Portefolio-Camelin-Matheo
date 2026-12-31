@@ -4,417 +4,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stages - Mathéo Camelin</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <title>Stages — Mathéo Camelin</title>
+  <meta name="description" content="Stages réalisés par Mathéo Camelin en BTS SIO SLAM : Groupe Mauvilac (La Réunion) et telecombinatie wassenaar (Erasmus+, Pays-Bas).">
 
-    body {
-      background: #0f0f0f;
-      color: #e0e0e0;
-      font-family: 'Poppins', sans-serif;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 260px;
-      height: 100vh;
-      background: #1a1a1a;
-      display: flex;
-      flex-direction: column;
-      z-index: 1000;
-      transition: transform 0.3s ease;
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.4);
-    }
-
-    .sidebar-logo {
-      padding: 2.5rem 1.5rem 1.5rem;
-    }
-
-    .sidebar-logo h1 {
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .sidebar-nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      flex: 1;
-    }
-
-    .sidebar-nav ul li a {
-      color: #b0b0b0;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding: 0.9rem 1.5rem;
-      display: block;
-      border-left: 3px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .sidebar-nav ul li a:hover,
-    .sidebar-nav ul li a.active {
-      color: #ff8c42;
-      background: rgba(255, 140, 66, 0.08);
-      border-left-color: #ff8c42;
-    }
-
-    .sidebar-nav ul li .submenu {
-      display: none;
-    }
-
-    .sidebar-nav ul li .submenu li a {
-      padding-left: 3rem;
-      font-size: 0.9rem;
-    }
-
-    .sidebar-nav ul li.open > .submenu {
-      display: block;
-    }
-
-    .sidebar-toggle {
-      position: absolute;
-      right: 1rem;
-      bottom: 2rem;
-      background: rgba(255, 140, 66, 0.1);
-      color: #ff8c42;
-      border: 1px solid rgba(255, 140, 66, 0.3);
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
-
-    @media (max-width: 900px) {
-      .sidebar {
-        width: 100vw;
-        height: auto;
-        flex-direction: row;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-      }
-    }
-
-    main.main {
-      margin-left: 260px;
-      padding: 3rem 2rem;
-      transition: margin-left 0.3s ease;
-    }
-
-    @media (max-width: 900px) {
-      main.main {
-        margin-left: 0;
-        margin-top: 70px;
-        padding: 2rem 1.5rem;
-      }
-    }
-
-    .header {
-      margin-bottom: 3rem;
-    }
-
-    .header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 1rem;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .header p {
-      color: #a8a8a8;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    .stages-container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .stage-card {
-      background: rgba(255, 140, 66, 0.05);
-      border: 1px solid rgba(255, 140, 66, 0.15);
-      border-radius: 6px;
-      padding: 2.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .stage-header h2 {
-      font-size: 1.5rem;
-      color: #fff;
-      margin-bottom: 0.3rem;
-      font-weight: 700;
-    }
-
-    .stage-subtitle {
-      color: #a8a8a8;
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-
-    .stage-info {
-      background: rgba(255, 140, 66, 0.08);
-      padding: 1.5rem;
-      border-radius: 4px;
-      margin-bottom: 1.5rem;
-    }
-
-    .stage-info p {
-      color: #a8a8a8;
-      font-size: 0.95rem;
-      margin: 0.6rem 0;
-      line-height: 1.6;
-    }
-
-    .stage-info strong {
-      color: #ff8c42;
-    }
-
-    .stage-card h3 {
-      color: #ff8c42;
-      font-size: 1.1rem;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .stage-card h3:first-child {
-      margin-top: 0;
-    }
-
-    .stage-card ul {
-      list-style: none;
-      margin-bottom: 1.5rem;
-      padding-left: 0;
-    }
-
-    .stage-card ul li {
-      color: #a8a8a8;
-      font-size: 0.95rem;
-      padding: 0.6rem 0 0.6rem 1.5rem;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .stage-card ul li:before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: #ff8c42;
-    }
-
-    .stage-card strong {
-      color: #ff8c42;
-    }
-
-    .stage-card p {
-      color: #a8a8a8;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    .button-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-    }
-
-    .stage-btn {
-      display: inline-block;
-      background: rgba(255, 140, 66, 0.15);
-      color: #ff8c42;
-      padding: 0.8rem 1.8rem;
-      border: 1px solid #ff8c42;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .stage-btn:hover {
-      background: rgba(255, 140, 66, 0.25);
-    }
-
-    .stage-btn.secondary {
-      background: rgba(66, 133, 244, 0.15);
-      color: #4285F4;
-      border-color: #4285F4;
-    }
-
-    .stage-btn.secondary:hover {
-      background: rgba(66, 133, 244, 0.25);
-    }
-
-    #open-sidebar {
-      position: fixed;
-      top: 24px;
-      left: 24px;
-      z-index: 1100;
-      background: #ff8c42;
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      cursor: pointer;
-      display: none;
-    }
-  </style>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/portfolio.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="stages-page">
 
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-logo">
-      <a href="index.html"><h1 class="sitename">Mathéo Camelin</h1></a>
+      <a href="index.html">
+        <span class="sitename">Mathéo Camelin</span>
+        <span class="site-tagline">Développeur · Alternance CDA</span>
+      </a>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="resume.html">Résumé / CV</a></li>
         <li><a href="about.html">À propos</a></li>
-        <li><a href="projet.html">Projets</a></li>
+        <li><a href="projet.php">Projets</a></li>
         <li><a href="GP.html">Gestion patrimoine</a></li>
-        <li><a href="#" class="has-submenu">Veille</a>
+        <li>
+          <a href="#" class="has-submenu">Veille <i class="bi bi-chevron-down submenu-chevron"></i></a>
           <ul class="submenu">
-            <li><a href="veille-t.html">Technologique</a></li>
-            <li><a href="veille-J.html">Juridique</a></li>
+            <li><a href="veille-t.html">Veille technologique</a></li>
+            <li><a href="veille-J.html">Veille juridique</a></li>
           </ul>
         </li>
         <li><a href="Stage.html" class="active">Stages</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="sidebar-toggle">☰</button>
+    <div class="sidebar-footer">
+      <a href="/admin/login.php" class="sidebar-admin-link"><i class="bi bi-lock"></i> Admin</a>
+      <button class="sidebar-toggle" type="button" aria-label="Réduire ou fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+    </div>
   </aside>
 
-  <button id="open-sidebar">☰</button>
+  <button id="open-sidebar" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+    <i class="bi bi-list"></i>
+  </button>
 
   <main class="main">
-    <div class="header">
-      <h1>Mes Stages</h1>
-      <p>Découvrez ici un aperçu de mes expériences professionnelles en entreprise, avec un résumé et l'accès à ma documentation complète.</p>
-    </div>
-
-    <div class="stages-container">
-      <div class="stage-card">
-        <div class="stage-header">
-          <h2>Stage BTS SIO - Première Année</h2>
-          <p class="stage-subtitle">Automatisation du traitement des licences Microsoft 365</p>
-        </div>
-
-        <div class="stage-info">
-          <p><strong>Entreprise :</strong> Groupe Mauvilac - Service Informatique</p>
-          <p><strong>Période :</strong> 26 mai - 20 juin 2025</p>
-          <p><strong>Durée :</strong> 4 semaines</p>
-          <p><strong>Lieu :</strong> La Réunion, France</p>
-          <p><strong>Fonction :</strong> Développeur - Équipe Helpdesk</p>
-        </div>
-
-        <h3>Missions réalisées</h3>
-        <ul>
-          <li><strong>Développement d'une solution d'automatisation</strong> pour le traitement des licences Microsoft 365 (1394+ utilisateurs répartis sur 12 sociétés du groupe)</li>
-          <li><strong>Création de scripts Python</strong> pour l'analyse et la répartition automatique des licences par société avec gestion des cas complexes</li>
-          <li><strong>Migration vers PowerShell</strong> pour une meilleure intégration Windows et utilisation dans des tâches planifiées</li>
-          <li><strong>Conception d'une architecture modulaire</strong> avec fichiers de configuration JSON pour faciliter la maintenance</li>
-          <li><strong>Documentation complète</strong> : guide d'installation, utilisation, dépannage et documentation technique</li>
-        </ul>
-
-        <h3>Compétences développées</h3>
-        <ul>
-          <li><strong>Développement Python :</strong> Maîtrise d'openpyxl pour la manipulation Excel, gestion JSON, traitement de données complexes</li>
-          <li><strong>Apprentissage PowerShell :</strong> COM Automation, Import-Csv, Export-Excel, scripting Windows avancé</li>
-          <li><strong>Architecture logicielle :</strong> Conception modulaire, fichiers de configuration, versioning et maintenance</li>
-          <li><strong>Méthodologie agile :</strong> Approche itérative, amélioration continue, tests et validation à chaque étape</li>
-          <li><strong>Analyse et résolution de problèmes :</strong> Gestion des cas particuliers et optimisation</li>
-        </ul>
-
-        <h3>Résultats et bilan</h3>
-        <p>
-          Ce stage m'a permis de développer une solution concrète ayant un impact mesurable : <strong>réduction du temps de traitement de 2-3 heures à 2-3 minutes (98% de gain)</strong> avec élimination des erreurs humaines.
-        </p>
-        <p>
-          La satisfaction de voir l'outil utilisé quotidiennement par l'équipe et générant un gain de temps réel a été très motivante. Cette expérience a renforcé mon intérêt pour l'automatisation et l'optimisation des processus IT.
-        </p>
-
-        <div class="button-group">
-          <a href="assets/doc/stage1.pdf" target="_blank" class="stage-btn">📄 Rapport de stage</a>
-          <a href="https://drive.google.com/drive/folders/1pYA33QR6xQJN-YpGYTBuubjM-fHB6k-O?usp=sharing" target="_blank" class="stage-btn secondary">📁 Google Drive</a>
-        </div>
+    <div class="page-container">
+      <div class="page-header">
+        <span class="eyebrow"><i class="bi bi-briefcase"></i> Expériences en entreprise</span>
+        <h1>Mes Stages</h1>
+        <p>Aperçu de mes expériences professionnelles en entreprise, avec un résumé des missions et l'accès à la documentation disponible.</p>
       </div>
 
-      <div class="stage-card">
-        <div class="stage-header">
-          <h2>Stage BTS SIO - Deuxième Année</h2>
-          <p class="stage-subtitle">Réparation de téléphones et support technique</p>
-        </div>
+      <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+        <article class="pf-card pf-card-accent">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;">
+            <h2 style="font-size: 1.35rem; margin: 0;">Stage BTS SIO — Première Année</h2>
+            <span class="timeline-date">26 mai – 20 juin 2025</span>
+          </div>
+          <p style="font-style: italic; color: var(--text-dim); margin-bottom: 1.25rem;">
+            Automatisation du traitement des licences Microsoft 365
+          </p>
 
-        <div class="stage-info">
-          <p><strong>Entreprise :</strong> telecombinatie wassenaar</p>
-          <p><strong>Période :</strong> 19 janvier 2026 - 19 mars 2026</p>
-          <p><strong>Durée :</strong> 9 semaines</p>
-          <p><strong>Lieu :</strong> Wassenaar, Pays-Bas</p>
-          <p><strong>Fonction :</strong> Technicien réparation</p>
-        </div>
+          <div class="tags-wrap" style="margin-bottom: 1.25rem;">
+            <span class="tag-pf tag-neutral"><i class="bi bi-building"></i>&nbsp;Groupe Mauvilac — Service Informatique</span>
+            <span class="tag-pf tag-neutral"><i class="bi bi-geo-alt"></i>&nbsp;La Réunion, France</span>
+            <span class="tag-pf tag-neutral"><i class="bi bi-clock"></i>&nbsp;4 semaines</span>
+            <span class="tag-pf">Développeur — Équipe Helpdesk</span>
+          </div>
 
-        <h3>Missions réalisées</h3>
-        <ul>
-          <li><strong>Réparation de téléphones</strong> en suivant des tutoriels vidéo et des guides techniques pour diagnostiquer et résoudre des pannes matérielles et logicielles</li>
-          <li>Support utilisateur et diagnostic de défauts</li>
-          <li>Documentation des interventions et des solutions</li>
-        </ul>
+          <h3>Missions réalisées</h3>
+          <ul class="pf-list">
+            <li><strong>Développement d'une solution d'automatisation</strong> pour le traitement des licences Microsoft 365 (1 394 utilisateurs répartis sur 12 sociétés du groupe).</li>
+            <li><strong>Création de scripts Python</strong> pour l'analyse et la répartition automatique des licences par société avec gestion des cas complexes.</li>
+            <li><strong>Migration vers PowerShell</strong> pour une meilleure intégration Windows et une exécution via tâches planifiées.</li>
+            <li><strong>Conception d'une architecture modulaire</strong> avec fichiers de configuration JSON pour faciliter la maintenance.</li>
+            <li><strong>Documentation complète</strong> : guide d'installation, d'utilisation, de dépannage et documentation technique.</li>
+          </ul>
+
+          <h3>Compétences développées</h3>
+          <ul class="pf-list">
+            <li><strong>Python :</strong> manipulation Excel (openpyxl), JSON, traitement de données.</li>
+            <li><strong>PowerShell :</strong> COM Automation, Import-Csv, Export-Excel, scripting Windows.</li>
+            <li><strong>Architecture logicielle :</strong> conception modulaire, configuration externalisée et maintenance.</li>
+            <li><strong>Résolution de problèmes :</strong> gestion des cas particuliers et validation itérative.</li>
+          </ul>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+            <a href="assets/doc/stage1.pdf" target="_blank" rel="noopener" class="btn-secondary-pf btn-sm-pf">
+              <i class="bi bi-file-earmark-pdf"></i> Rapport de stage
+            </a>
+            <a href="https://drive.google.com/drive/folders/1pYA33QR6xQJN-YpGYTBuubjM-fHB6k-O?usp=sharing" target="_blank" rel="noopener" class="btn-ghost-pf btn-sm-pf">
+              <i class="bi bi-folder2-open"></i> Dossier Google Drive
+            </a>
+          </div>
+        </article>
+
+        <article class="pf-card pf-card-accent">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.35rem;">
+            <h2 style="font-size: 1.35rem; margin: 0;">Stage BTS SIO — Deuxième Année (Erasmus+)</h2>
+            <span class="timeline-date">19 janvier – 19 mars 2026</span>
+          </div>
+          <p style="font-style: italic; color: var(--text-dim); margin-bottom: 1.25rem;">
+            Réparation de téléphones et support technique en contexte international
+          </p>
+
+          <div class="tags-wrap" style="margin-bottom: 1.25rem;">
+            <span class="tag-pf tag-neutral"><i class="bi bi-building"></i>&nbsp;telecombinatie wassenaar</span>
+            <span class="tag-pf tag-neutral"><i class="bi bi-geo-alt"></i>&nbsp;Wassenaar, Pays-Bas</span>
+            <span class="tag-pf tag-neutral"><i class="bi bi-clock"></i>&nbsp;9 semaines</span>
+            <span class="tag-pf">Mobilité Erasmus+ · Anglais B2</span>
+          </div>
+
+          <h3>Missions réalisées</h3>
+          <ul class="pf-list">
+            <li><strong>Réparation de téléphones</strong> en suivant des tutoriels vidéo et des guides techniques pour diagnostiquer et résoudre des pannes matérielles et logicielles.</li>
+            <li><strong>Support utilisateur</strong> et diagnostic de défauts.</li>
+            <li><strong>Documentation</strong> des interventions et des solutions apportées.</li>
+          </ul>
+        </article>
       </div>
     </div>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.has-submenu').forEach(function(el) {
-        el.addEventListener('click', function(e) {
-          e.preventDefault();
-          this.parentElement.classList.toggle('open');
-        });
-      });
+  <footer class="site-footer">
+    <p>&copy; 2026 <strong>Mathéo Camelin</strong> — Portfolio</p>
+  </footer>
 
-      const sidebar = document.getElementById('sidebar');
-      const toggleBtn = document.querySelector('.sidebar-toggle');
-      const openSidebarBtn = document.getElementById('open-sidebar');
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function() {
-          sidebar.classList.toggle('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = sidebar.classList.contains('sidebar-closed') ? '0' : '260px';
-        });
-      }
-
-      if (openSidebarBtn) {
-        openSidebarBtn.addEventListener('click', function() {
-          sidebar.classList.remove('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = '260px';
-        });
-      }
-    });
-  </script>
-
+  <script src="assets/js/sidebar.js"></script>
 </body>
 
 </html>
