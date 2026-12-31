@@ -166,6 +166,22 @@ function toggle_project_active(int $id): ?bool
     return (bool) $result;
 }
 
+function toggle_project_featured(int $id): ?bool
+{
+    $stmt = get_pdo()->prepare(
+        'UPDATE projects
+         SET is_featured = NOT is_featured, updated_at = NOW()
+         WHERE id = :id
+         RETURNING is_featured'
+    );
+    $stmt->execute([':id' => $id]);
+    $result = $stmt->fetchColumn();
+    if ($result === false) {
+        return null;
+    }
+    return (bool) $result;
+}
+
 function delete_project(int $id): bool
 {
     $project = get_project_by_id($id);

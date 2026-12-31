@@ -28,6 +28,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 set_flash('success', $newState ? 'Projet activé : il est maintenant visible publiquement.' : 'Projet désactivé : il n’apparaît plus sur la page publique.');
             }
+        } elseif ($action === 'toggle_featured' && $id !== false && $id !== null && $id > 0) {
+            $newFeatured = toggle_project_featured($id);
+            if ($newFeatured === null) {
+                set_flash('danger', 'Projet introuvable.');
+            } else {
+                set_flash('success', $newFeatured ? 'Projet mis en vedette.' : 'Projet retiré des vedettes.');
+            }
         } elseif ($action === 'delete' && $id !== false && $id !== null && $id > 0) {
             if (delete_project($id)) {
                 set_flash('success', 'Projet supprimé.');
@@ -166,6 +173,14 @@ $csrf = csrf_token();
                       <input type="hidden" name="id" value="<?php echo (int) $project['id']; ?>">
                       <button type="submit" class="btn-secondary-pf btn-sm-pf">
                         <?php echo $isActive ? 'Désactiver' : 'Activer'; ?>
+                      </button>
+                    </form>
+                    <form method="POST" action="/admin/index.php" style="margin: 0;">
+                      <input type="hidden" name="csrf_token" value="<?php echo e($csrf); ?>">
+                      <input type="hidden" name="action" value="toggle_featured">
+                      <input type="hidden" name="id" value="<?php echo (int) $project['id']; ?>">
+                      <button type="submit" class="btn-ghost-pf btn-sm-pf">
+                        <?php echo $isFeatured ? 'Retirer des vedettes' : 'Mettre en vedette'; ?>
                       </button>
                     </form>
                     <a href="/admin/project-form.php?id=<?php echo (int) $project['id']; ?>" class="btn-ghost-pf btn-sm-pf">
