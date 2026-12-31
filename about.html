@@ -4,296 +4,153 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>À propos - Mathéo Camelin</title>
-  <meta name="description" content="À propos de Mathéo Camelin">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/sidebar-responsive.css" rel="stylesheet">
-  <style>
-    .header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid rgba(255, 140, 66, 0.2);
-    }
+  <title>À propos — Mathéo Camelin</title>
+  <meta name="description" content="À propos de Mathéo Camelin : BTS SIO SLAM, accepté en Bac+4 CDA chez Expernet, stage Erasmus+ aux Pays-Bas et stage chez Mauvilac.">
 
-    .header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      color: #fff;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      margin-bottom: 3rem;
-    }
-
-    .about-section {
-      background: rgba(255, 140, 66, 0.05);
-      padding: 2rem;
-      border-radius: 6px;
-      border-left: 3px solid #ff8c42;
-    }
-
-    .about-section h2 {
-      color: #ff8c42;
-      font-size: 1rem;
-      margin-bottom: 1.2rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 700;
-    }
-
-    .about-section p {
-      color: #a8a8a8;
-      line-height: 1.7;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-
-    .about-section ul {
-      list-style: none;
-      color: #a8a8a8;
-    }
-
-    .about-section ul li {
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(255, 140, 66, 0.1);
-      font-size: 0.95rem;
-    }
-
-    .about-section ul li:last-child {
-      border-bottom: none;
-    }
-
-    .about-section strong {
-      color: #ff8c42;
-    }
-
-    .skills-container {
-      grid-column: 1 / -1;
-    }
-
-    .progress {
-      margin-bottom: 1.8rem;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.6rem;
-      font-weight: 600;
-      color: #e0e0e0;
-      font-size: 0.95rem;
-    }
-
-    .progress-bar-wrap {
-      background: rgba(255, 140, 66, 0.08);
-      border-radius: 4px;
-      height: 6px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      background: linear-gradient(90deg, #ff8c42 0%, #ffa05d 100%);
-      height: 100%;
-      border-radius: 4px;
-      transition: width 1s ease-in-out;
-    }
-
-    .val {
-      color: #ff8c42;
-      font-weight: 600;
-    }
-
-    @media (max-width: 768px) {
-      .about-content {
-        grid-template-columns: 1fr;
-      }
-      .skills-container {
-        grid-column: 1;
-      }
-    }
-  </style>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/portfolio.css" rel="stylesheet">
 </head>
 
 <body class="about-page">
 
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-logo">
-      <a href="index.html"><h1 class="sitename">Mathéo Camelin</h1></a>
+      <a href="index.html">
+        <span class="sitename">Mathéo Camelin</span>
+        <span class="site-tagline">Développeur · Alternance CDA</span>
+      </a>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="resume.html">Résumé / CV</a></li>
         <li><a href="about.html" class="active">À propos</a></li>
-        <li><a href="projet.html">Projets</a></li>
+        <li><a href="projet.php">Projets</a></li>
         <li><a href="GP.html">Gestion patrimoine</a></li>
-        <li><a href="#" class="has-submenu">Veille</a>
+        <li>
+          <a href="#" class="has-submenu">Veille <i class="bi bi-chevron-down submenu-chevron"></i></a>
           <ul class="submenu">
-            <li><a href="veille-t.html">Technologique</a></li>
-            <li><a href="veille-J.html">Juridique</a></li>
+            <li><a href="veille-t.html">Veille technologique</a></li>
+            <li><a href="veille-J.html">Veille juridique</a></li>
           </ul>
         </li>
         <li><a href="Stage.html">Stages</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <button class="sidebar-toggle" aria-label="Ouvrir/Fermer le menu">☰</button>
+    <div class="sidebar-footer">
+      <a href="/admin/login.php" class="sidebar-admin-link"><i class="bi bi-lock"></i> Admin</a>
+      <button class="sidebar-toggle" type="button" aria-label="Réduire ou fermer le menu">
+        <i class="bi bi-layout-sidebar-inset"></i>
+      </button>
+    </div>
   </aside>
 
-  <button id="open-sidebar">☰</button>
+  <button id="open-sidebar" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+    <i class="bi bi-list"></i>
+  </button>
 
   <main class="main">
-    <div class="header">
-      <h1>À Propos</h1>
-    </div>
-
-    <div class="about-content">
-      <div class="about-section">
-        <h2>Informations personnelles</h2>
-        <ul>
-          <li><strong>Nom :</strong> Mathéo Antoine Camelin</li>
-          <li><strong>Date de naissance :</strong> 21 février 2005</li>
-          <li><strong>Âge :</strong> <span id="ageDisplay">20</span> ans</li>
-          <li><strong>Ville :</strong> Saint-Benoît, La Réunion</li>
-          <li><strong>Email :</strong> camelin.matheo.pro@gmail.com</li>
-          <li><strong>Études :</strong> BTS SIO, Option SLAM</li>
-        </ul>
+    <div class="page-container">
+      <div class="page-header">
+        <span class="eyebrow"><i class="bi bi-person-badge"></i> Profil</span>
+        <h1>À propos</h1>
+        <p>Développeur diplômé BTS SIO option SLAM, accepté en Bac+4 Concepteur Développeur d'Applications (Expernet), à la recherche d'une alternance.</p>
       </div>
 
-      <div class="about-section">
-        <h2>À propos de moi</h2>
-        <p>
-        Développeur passionné doté d'une première expérience marquante en solutions logicielles (SLAM). Lors de mon stage au Groupe Mauvilac, j'ai conçu un outil automatisé qui a réduit le temps de traitement des licences Microsoft 365 de 3 heures à seulement 3 minutes. Aujourd'hui, je souhaite franchir un cap en préparant le titre de Concepteur Développeur d'Applications en alternance. Mon objectif est d'apprendre et de maîtriser les techniques avancées de conception et d'architecture applicative pour bâtir des solutions encore plus robustes, performantes et parfaitement adaptées aux besoins des entreprises.        
-      </p>
+      <div class="grid-2" style="margin-bottom: 1.75rem;">
+        <div class="pf-card pf-card-accent">
+          <h2>Informations clés</h2>
+          <ul class="pf-list">
+            <li><strong>Nom :</strong> Mathéo Antoine Camelin</li>
+            <li><strong>Âge :</strong> <span id="ageDisplay">21</span> ans (né le 21 février 2005)</li>
+            <li><strong>Formation :</strong> BTS SIO SLAM — Accepté en Bac+4 CDA (Expernet)</li>
+            <li><strong>Zone de recherche :</strong> Sainte-Anne à Saint-Paul, La Réunion</li>
+            <li><strong>Mobilité :</strong> Permis B et véhiculé</li>
+            <li><strong>Anglais :</strong> Niveau B2 (stage Erasmus+ aux Pays-Bas)</li>
+          </ul>
+        </div>
+
+        <div class="pf-card pf-card-accent">
+          <h2>Mon parcours</h2>
+          <p>
+            Titulaire du <strong>BTS SIO option SLAM</strong> et <strong>accepté en Bac+4 Concepteur Développeur d'Applications (Expernet)</strong>, je souhaite mettre mes compétences techniques au service d'une entreprise en alternance.
+          </p>
+          <p>
+            Lors de mon stage au <strong>Groupe Mauvilac</strong>, j'ai conçu une solution d'automatisation pour le traitement des licences Microsoft 365 concernant <strong>1 394 utilisateurs répartis sur 12 sociétés</strong> du groupe.
+          </p>
+          <p>
+            J'ai également effectué un <strong>stage Erasmus+ aux Pays-Bas</strong> (telecombinatie wassenaar), qui m'a permis de pratiquer l'anglais en contexte professionnel (<strong>niveau B2</strong>) et de renforcer mon autonomie technique.
+          </p>
+        </div>
       </div>
 
-      <div class="skills-container about-section">
-        <h2>Compétences techniques</h2>
+      <div class="grid-2">
+        <div class="pf-card">
+          <h2>Compétences techniques</h2>
 
-        <div class="progress">
-          <div class="progress-label">
-            <span>JavaScript</span>
-            <span class="val">55%</span>
+          <div class="skill-item">
+            <div class="skill-header"><span>PHP (CakePHP, Symfony)</span><span>65%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 65%;"></div></div>
           </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 55%;"></div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>HTML / CSS</span><span>75%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 75%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>Python</span><span>70%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 70%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>JavaScript</span><span>55%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 55%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>MySQL / MariaDB / PostgreSQL</span><span>55%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 55%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>PowerShell</span><span>50%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="width: 50%;"></div></div>
           </div>
         </div>
 
-        <div class="progress">
-          <div class="progress-label">
-            <span>HTML / CSS</span>
-            <span class="val">75%</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 75%;"></div>
-          </div>
-        </div>
-
-        <div class="progress">
-          <div class="progress-label">
-            <span>PHP</span>
-            <span class="val">65%</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 65%;"></div>
-          </div>
-        </div>
-
-        <div class="progress">
-          <div class="progress-label">
-            <span>Python</span>
-            <span class="val">70%</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 70%;"></div>
-          </div>
-        </div>
-
-        <div class="progress">
-          <div class="progress-label">
-            <span>PowerShell</span>
-            <span class="val">50%</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 50%;"></div>
-          </div>
-        </div>
-
-        <div class="progress">
-          <div class="progress-label">
-            <span>MySQL / PostgreSQL</span>
-            <span class="val">55%</span>
-          </div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar" style="width: 55%;"></div>
+        <div class="pf-card">
+          <h2>Certifications Cisco & Outils</h2>
+          <h3>Certifications Cisco</h3>
+          <ul class="pf-list" style="margin-bottom: 1.25rem;">
+            <li>Les bases du matériel informatique</li>
+            <li>Introduction à la cybersécurité</li>
+            <li>IT Essentials 8</li>
+            <li>Support et sécurité des réseaux</li>
+          </ul>
+          <h3>Environnement & déploiement</h3>
+          <div class="tags-wrap">
+            <span class="tag-pf">Debian</span>
+            <span class="tag-pf">Docker</span>
+            <span class="tag-pf">Tailscale</span>
+            <span class="tag-pf">Git</span>
+            <span class="tag-pf">PostgreSQL</span>
+            <span class="tag-pf">MariaDB</span>
           </div>
         </div>
       </div>
     </div>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.has-submenu').forEach(function(el) {
-        el.addEventListener('click', function(e) {
-          e.preventDefault();
-          this.parentElement.classList.toggle('open');
-        });
-      });
+  <footer class="site-footer">
+    <p>&copy; 2026 <strong>Mathéo Camelin</strong> — Portfolio</p>
+  </footer>
 
-      const sidebar = document.getElementById('sidebar');
-      const toggleBtn = document.querySelector('.sidebar-toggle');
-      const openSidebarBtn = document.getElementById('open-sidebar');
-
-      function updateSidebarBtn() {
-        openSidebarBtn.style.display = sidebar.classList.contains('sidebar-closed') ? 'block' : 'none';
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function() {
-          sidebar.classList.toggle('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = sidebar.classList.contains('sidebar-closed') ? '0' : '260px';
-          updateSidebarBtn();
-        });
-      }
-
-      if (openSidebarBtn) {
-        openSidebarBtn.addEventListener('click', function() {
-          sidebar.classList.remove('sidebar-closed');
-          document.querySelector('main.main').style.marginLeft = '260px';
-          updateSidebarBtn();
-        });
-      }
-
-      updateSidebarBtn();
-
-      function calculateAge() {
-        const birthDate = new Date(2005, 1, 21);
-        const today = new Date();
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const monthDiff = today.getMonth() - birthDate.getMonth();
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-          age--;
-        }
-        document.getElementById('ageDisplay').textContent = age;
-      }
-
-      calculateAge();
-    });
-  </script>
-
+  <script src="assets/js/sidebar.js"></script>
 </body>
 
 </html>
