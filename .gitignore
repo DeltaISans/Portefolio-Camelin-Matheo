@@ -1,0 +1,13 @@
+# Secrets et configuration locale (ne jamais commiter)
+.env
+.env.*
+!.env.example
+
+# Fichiers uploadés dynamiquement
+uploads/projects/*
+!uploads/projects/.gitkeep
+
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+*.log
