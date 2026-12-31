@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
 
       <div style="margin-top: 1.5rem; text-align: center;">
-        <a href="/index.html" style="font-size: 0.86rem; color: var(--text-dim);">
+        <a href="/index.php" style="font-size: 0.86rem; color: var(--text-dim);">
           <i class="bi bi-arrow-left"></i> Retour au portfolio
         </a>
       </div>
